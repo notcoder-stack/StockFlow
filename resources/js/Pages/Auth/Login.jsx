@@ -1,10 +1,8 @@
 import AuthLayout from "../../Layouts/AuthLayout";
 import { Link, useForm } from "@inertiajs/react";
-import { useRoute } from "../../../../vendor/tightenco/ziggy";
 import { IconPackage, IconMail, IconLock, IconArrowRight, IconAlertCircle } from "@tabler/icons-react";
 
 export default function Login() {
-    const route = useRoute();
     const { data, setData, post, errors, processing, reset } = useForm({
         email: "",
         password: "",
@@ -13,7 +11,7 @@ export default function Login() {
 
     const submit = (e) => {
         e.preventDefault();
-        post(route("login"), { onFinish: () => reset("password") });
+        post("/login", { onFinish: () => reset("password") });
     };
 
     return (
@@ -80,7 +78,12 @@ export default function Login() {
                         </div>
 
                         <div>
-                            <label className="block text-sm font-medium text-slate-300 mb-1.5">Password</label>
+                            <div className="flex items-center justify-between mb-1.5">
+                                <label className="block text-sm font-medium text-slate-300">Password</label>
+                                <Link href="/forgot-password" className="text-xs font-medium text-indigo-400 hover:text-indigo-300 transition-colors">
+                                    Forgot Password?
+                                </Link>
+                            </div>
                             <div className="relative">
                                 <IconLock size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
                                 <input
